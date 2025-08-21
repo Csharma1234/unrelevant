@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Diya</title>
+    <!-- Google Fonts for a cute, handwritten feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base styling for the body */
+        body {
+            font-family: 'Pacifico', cursive;
+            background: linear-gradient(135deg, #f0e4e8, #f8d0e0);
+            color: #4a234f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+            margin: 0;
+            overflow-x: hidden; /* Hide horizontal overflow */
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        /* Main wrapper for content and navigation */
+        .main-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Container for the page content */
+        .container {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 2rem 3rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            max-width: 90%;
+            width: 600px; /* Give a max-width for larger screens */
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Page styling */
+        .page {
+            display: none; /* Hide pages by default */
+        }
+        .page.active {
+            display: block; /* Show the active page */
+        }
+
+        /* Styling for the main heading */
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        /* Styling for the paragraph text */
+        p {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        /* Heading on first page needs opacity for typing effect */
+        #heading, #message {
+            opacity: 0;
+        }
+
+        /* The cursor effect for the typing animation */
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #4a234f; }
+        }
+
+        /* Styling for the animated hearts */
+        .heart {
+            position: fixed; /* Use fixed to keep them falling during scroll */
+            top: -10vh; /* Start off-screen */
+            font-size: clamp(1rem, 2vw, 2.5rem);
+            color: #d8819d;
+            animation: fall 10s linear infinite;
+            z-index: 1;
+        }
+
+        /* Keyframe animation for the falling hearts */
+        @keyframes fall {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), 110vh) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation styling */
+        nav {
+            margin-top: 2rem;
+            z-index: 3;
+            display: none; /* Hide nav initially */
+        }
+        
+        nav.visible {
+            display: block;
+        }
+
+        nav button, .next-button {
+            font-family: 'Pacifico', cursive;
+            background: #d8819d;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            margin: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, background-color 0.2s;
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+        }
+        
+        .next-button {
+            margin-top: 1.5rem;
+            padding: 0.8rem 2rem;
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+        }
+
+        nav button:hover, .next-button:hover {
+            transform: scale(1.1);
+        }
+
+        nav button.active {
+            background-color: #4a234f;
+        }
+
+        /* List Styling for Reasons and Tasks */
+        .custom-list {
+            margin-top: 1.5rem;
+            text-align: left;
+            list-style: none;
+            padding: 0;
+        }
+        .custom-list li {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(74, 35, 79, 0.2);
+        }
+        .custom-list li:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="container">
+            <!-- Page 0: Landing Page -->
+            <div id="page-0" class="page">
+                <h1>For Diya</h1>
+                <button class="next-button" onclick="startExperience()">Next →</button>
+            </div>
+            <!-- Page 1: The Message -->
+            <div id="page-1" class="page">
+                <h1 id="heading"></h1>
+                <p id="message"></p>
+            </div>
+            <!-- Page 2: A Little Quest -->
+            <div id="page-2" class="page">
+                <h1>A Little Quest...</h1>
+                <p>Just a few tasks for you, if you're up for it!</p>
+                <ul class="custom-list">
+                    <li>🎵 Think of a song that makes you happy.</li>
+                    <li>🤫 Guess who can't stop thinking about your smile. (Hint: it's me)</li>
+                    <li>☕ Plan our next adventure, even if it's just for coffee.</li>
+                </ul>
+            </div>
+            <!-- Page 3: Reasons Why -->
+            <div id="page-3" class="page">
+                <h1>Reasons Why...</h1>
+                <ul class="custom-list">
+                    <li>✨ Your smile brightens up my entire day.</li>
+                    <li>😂 You always know how to make me laugh.</li>
+                    <li>💬 I feel so comfortable talking to you.</li>
+                    <li>🥰 I love the way you talk.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Navigation between pages -->
+        <nav>
+            <button id="btn-page-1" onclick="showPage('page-1')">Message</button>
+            <button id="btn-page-2" onclick="showPage('page-2')">A Quest</button>
+            <button id="btn-page-3" onclick="showPage('page-3')">Reasons Why</button>
+        </nav>
+    </div>
+
+    <script>
+        // Text for the typing animation
+        const headingText = "For Diya,";
+        const messageText = "Are you a magician? Because whenever I look at you, everyone else disappears. This is just a tiny way to say you're always on my mind.";
+
+        const headingElement = document.getElementById('heading');
+        const messageElement = document.getElementById('message');
+        const navElement = document.querySelector('nav');
+        
+        let hasTypingStarted = false;
+
+        // Function to create the typing effect
+        function typeWriter(element, text, speed) {
+            let i = 0;
+            element.style.opacity = 1;
+            element.style.overflow = 'hidden';
+            element.style.whiteSpace = 'nowrap';
+            element.style.borderRight = '.15em solid #4a234f';
+            
+            return new Promise(resolve => {
+                const timer = setInterval(() => {
+                    if (i < text.length) {
+                        element.textContent += text.charAt(i);
+                        i++;
+                    } else {
+                        clearInterval(timer);
+                        element.style.borderRight = 'none'; // Remove the blinking cursor
+                        element.style.whiteSpace = 'normal'; 
+                        element.style.overflow = 'visible';
+                        resolve();
+                    }
+                }, speed);
+            });
+        }
+
+        // Function to start the typing animation
+        async function startTyping() {
+            // Ensure the text is clear before starting
+            headingElement.textContent = '';
+            messageElement.textContent = '';
+            await typeWriter(headingElement, headingText, 70);
+            await typeWriter(messageElement, messageText, 40);
+        }
+        
+        // Function to handle the initial "Next" button click
+        function startExperience() {
+            showPage('page-1');
+            navElement.classList.add('visible');
+            if (!hasTypingStarted) {
+                startTyping();
+                hasTypingStarted = true;
+            }
+        }
+
+        // Function to switch between pages
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            const buttons = document.querySelectorAll('nav button');
+
+            pages.forEach(page => {
+                page.classList.toggle('active', page.id === pageId);
+            });
+
+            buttons.forEach(button => {
+                button.classList.toggle('active', button.id === `btn-${pageId}`);
+            });
+        }
+
+        // Function to create and animate a single heart
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.textContent = '💖'; // Heart emoji
+            
+            const left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 5 + 7; // Between 7 and 12 seconds
+            
+            heart.style.left = left;
+            heart.style.animationDuration = duration + 's';
+            
+            const translateX = Math.random() * 20 - 10; // Between -10 and 10 vw
+            heart.style.setProperty('--x', translateX + 'vw');
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        // Create hearts at regular intervals
+        setInterval(createHeart, 300);
+
+        // Initial setup when the window loads
+        window.onload = () => {
+            showPage('page-0'); // Show the landing page by default
+        };
+    </script>
+</body>
+</html>
